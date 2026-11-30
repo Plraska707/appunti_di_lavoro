@@ -73,3 +73,13 @@ per criptare un file con vault, lanciare:
 ```
 ansible-vault encrypt --vault-id standard@playbooks/password.txt <file>
 ```
+
+## Lanciare playbook
+Per lanciare un playbook vanno indicati:
+- la password di decriptazione per vault
+- la lista dei nodi (inventory)
+- playbook:
+
+```
+ansible-playbook --vault-password-file playbooks/password.txt -i inventories/inventory.yml <playbook>
+```
