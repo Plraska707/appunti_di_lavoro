@@ -1072,16 +1072,6 @@ step ssh login 'email' --provisioner cineca-hpc --not-after 48h
 
 Per richieste di estensioni che riguardano questo tipo di progetti, chiedere di aggiungere in Cc Giuseppe Trotta (g.trotta@cineca.it) e Piero Lanucara (p.lanucara@cineca.it) e chiedere la loro approvazione.
 
-## Ansible Vault
-
-per visualizzare il contenuto di un vault su ansible, lanciare un comando del tipo: 
-```
-ansible-vault edit devel.yml --vault-password-file ../password.txt  
-```
-dove  
-**devel.yml** è il vault e  
-**password.txt** è il file con la password
-
 ## Ottenere chiavi ssh su nuovo ambiente
 
 - Creare chiave di criptazione Attilio lanciando:  
@@ -1101,18 +1091,6 @@ Per aggiornare i file di configurazione con i segreti:
 backend_init
 - lanciare:  
 tofu apply -var-file infrastructure.tfvars
-
-## Creare nuovo db
-Per aggiungere un nuovo database postgres a mano (solo per i test, normalmente va fatto tramite ansible)
-- accedere ad uno dei nodi database (ssh database_0)
-- controllare quale dei 3 nodi è il Leader:  
-sudo -u postgres patronictl -c /etc/patroni/18-graphs_db.yml list  
-Il file di configurazione deve essere quello del server che ci interessa, in questo caso graphs_db
- - andare sul nodo database indicato come Leader (e.g. ssh database_2)
-- accedere a postgres con l'utente postgres  
-sudo -u postgres psql -U postgres -p 5433 -d graphs
-- creare il db  
-CREATE DATABASE testdb OWNER airflow;
 
 ## GPG key
 
