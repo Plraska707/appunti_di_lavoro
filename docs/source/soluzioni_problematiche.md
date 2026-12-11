@@ -547,7 +547,7 @@ Questi sono i passaggi:
 - chiedere ai sistemisti di cambiare l'email
 - l'utente effettua l'accesso a UserDB dove carica un documento d'identità (ricordarsi di marcare **UploadDocID**)
 - verificare l'identità ed eventualmente inviare un link 2FA
-- cancellare il documento
+- [cancellare il documento](#cancellare-documenti-su-userdb)
 
 ### Cambio email ex utente CINECA
 Se a dover accedere è un ex collega (in realtà sia che l'email vecchia sia cineca che lo sia quella nuova) la procedura da seguire è diversa.
