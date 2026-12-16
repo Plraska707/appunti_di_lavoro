@@ -26,10 +26,10 @@ find -maxdepth 1 -type f -name 'boost*' -size +0 -print | sort -n
 |database_2 | 192.168.253.72 |
 
 - Accesso a graphs con utente graphs:  
-psql -h 192.168.253.77 -U graphs -d graphs
+psql -h 192.168.253.77 -U graphs -p 5433 -d graphs
 
 Accesso a graphs con utente airflow:  
-- psql -h 192.168.253.77 -U airflow -d graphs
+- psql -h 192.168.253.77 -U airflow -p 5433 -d graphs
 
 - Accesso a test_db con utente airflow:  
 psql -h 192.168.253.77 -p 5433 -U airflow -d testdb  
