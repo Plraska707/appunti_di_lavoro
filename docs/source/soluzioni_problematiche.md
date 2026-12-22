@@ -6,14 +6,19 @@ Soluzioni problematiche
 
 [Guida interna](https://wiki.u-gov.it/confluence/display/SCAIIN/Licenze%3A+gestione+operativa)
 
-Nei casi in cui abbiamo delle licenze valide per tutti, è sufficiente aggiornare il file di licenza presente sul cluster usando l'utenza `propro01` (ad esempio con NAG).
+Nei casi in cui abbiamo delle licenze valide per tutti, è sufficiente aggiornare il file di licenza presente sul cluster usando l'utenza [`propro01`](#propro01).
 
-- Si va sul cluster.
-- Si esegue `module av <nome_software>` per vedere tutte le le versioni disponibili.
-- Si va al percorso che contiene la licenza (di solito c'è "license" nel percorso).
-- Si rinomina il file vecchio seguendo la nomenclatura usata per i precedenti, ad esempio: `cp license.lic license20240531`.
+- Si entra nel cluster come propro01.
+- Si carica il modulo
+- Si esegue module av <nome_software> per vedere tutte le le versioni disponibili.
+- Si va al percorso che contiene la licenza (di solito c’è “license” nel percorso).  
+    Ad esempio le licenze di oggi su G100 si trovavano a questi percorsi:  
+    /cineca/prod/opt/applications/ams/2025.104/binary  
+    /cineca/prod/opt/applications/molcas/8.4/intelmpi--oneapi-2021--binary  
+- Si rinomina il file vecchio seguendo la nomenclatura usata per i precedenti, ad esempio:  
+  cp license license_22122026.
 - Si copia nel file di licenza la nuova licenza.
-- Si ripete per ogni versione mostrata da `module av`.
+- Si ripete per ogni versione mostrata da module av.
 
 ### Licenze tramite license manager
 
@@ -58,7 +63,7 @@ Per accedere come `propro01`, una volta fatto l’accesso sul cluster, lanciare:
 
 - `sudo -i -u propro01`
 
-Per Leonardo vale solo sulle VM.
+Per Leonardo vale solo sulle VM (hpcsupport01-us.leonardo.cineca.it).
 
 Qualora non funzioni, provare con:
 
